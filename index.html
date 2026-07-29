@@ -1,45 +1,141 @@
 <div style="background:#0b0c10; color:#c5c6c7; font-family:'Courier New', Courier, monospace; padding:25px; border-radius:8px; border:2px solid #66fcf1; max-width:700px; margin:20px auto; box-shadow:0 0 20px rgba(102,252,241,0.2);">
     
-    <!-- BAŞLIK VE J.A.R.V.I.S -->
+    <!-- BAŞLIK -->
     <div style="border-bottom:1px solid #66fcf1; padding-bottom:10px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
-        <span style="color:#66fcf1; font-weight:bold;">🟢 J.A.R.V.I.S. Özel Sürpriz Protokolü</span>
-        <span style="font-size:0.8rem;">Sadece Sana Özel</span>
+        <span style="color:#66fcf1; font-weight:bold;">🟢 S.H.I.E.L.D. Özel Sürpriz Protokolü</span>
+        <span style="font-size:0.8rem;">Sana Özel</span>
     </div>
 
-    <!-- HİKAYE / KARŞILAMA -->
-    <div style="line-height:1.6; margin-bottom:20px;">
-        <p><strong>Hoş geldin!</strong> Sitenin arkasındaki o muazzam emeğin, duruşun ve yaydığın pozitif enerji bu evrenin en güçlü enerjisi olarak kaydedildi. Bu sayfa tamamen senin için hazırlandı.</p>
-    </div>
-
-    <!-- ÇOKLU EVREN ANISI -->
-    <div style="background:#1f2833; padding:15px; border-radius:6px; margin-bottom:15px; border-left:4px solid #66fcf1;">
-        <h3 style="margin:0 0 10px 0; color:#66fcf1; font-size:1rem;">🌌 Çoklu Evren Notu</h3>
-        <p style="margin:0; font-size:0.9rem;">Takip ettiğin bu yolda gösterdiğin tutku, Marvel evrenindeki en sadık kahramanlarınkiyle eşdeğer tutuldu.</p>
-    </div>
-
-    <!-- MARVEL KARAKTER TESTİ -->
-    <div id="quiz-box" style="background:#1f2833; padding:15px; border-radius:6px;">
-        <h3 style="margin:0 0 10px 0; color:#66fcf1; font-size:1rem;">⚡ Sen Hangi Marvel Karakterisin?</h3>
-        <p id="question-text" style="font-size:0.9rem; margin-bottom:15px;">Kritik bir kararla karşılaştığında ilk hamlen ne olur?</p>
-        <div id="quiz-options" style="display:flex; flex-direction:column; gap:8px;">
-            <button onclick="answerMarvelQuiz(1)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:8px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit; font-size:0.85rem;">A) Hemen teknolojik bir plan yapar, durumu zekamla çözerim. (Tony Stark / Iron Man)</button>
-            <button onclick="answerMarvelQuiz(2)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:8px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit; font-size:0.85rem;">B) Sevdiklerimi korumak için ne pahasına olursa olsun öne atılırım. (Steve Rogers / Captain America)</button>
-            <button onclick="answerMarvelQuiz(3)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:8px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit; font-size:0.85rem;">C) Neşeyle, esprilerle ve yüksek enerjiyle ortamın havasını yumuşatırım. (Spider-Man / Peter Parker)</button>
+    <!-- İÇERİK ALANI -->
+    <div id="content-box">
+        <!-- 1. BÖLÜM: HOŞ GELDİN NOTU -->
+        <div id="step-welcome">
+            <p style="line-height:1.6; margin-bottom:20px;"><strong>Hoş geldin!</strong> Bu gizli sayfa tamamen senin için hazırlandı. Hazırsan başlayalım.</p>
+            <button onclick="nextStep(1)" style="background:#66fcf1; color:#0b0c10; border:none; padding:10px 20px; font-weight:bold; cursor:pointer; border-radius:4px; font-family:inherit;">Atla</button>
         </div>
     </div>
 
 </div>
 
 <script>
-    function answerMarvelQuiz(option) {
-        const quizBox = document.getElementById("quiz-box");
-        if(option === 1) {
-            quizBox.innerHTML = "<h3 style='color:#66fcf1; margin:0 0 5px 0;'>Sonuç: Iron Man (Tony Stark) 🦾</h3><p style='margin:0; font-size:0.9rem;'>Keskin zekan, yaratıcılığın ve projelerin arkasındaki dâhice duruşun seni doğrudan buraya bağladı!</p>";
-        } else if(option === 2) {
-            quizBox.innerHTML = "<h3 style='color:#66fcf1; margin:0 0 5px 0;'>Sonuç: Captain America (Steve Rogers) 🛡️</h3><p style='margin:0; font-size:0.9rem;'>Lider ruhun, sadakatin ve her koşulda adaleti savunma biçimin evrenin en güçlü kalbine sahip.</p>";
+    // Karakter notları listesi (Sırayla geçecek)
+    const characterNotes = [
+        "Iron Man: En belirgin özelliği keskin zekası, dâhice buluşları ve her zorluktan teknolojiyle bir çıkış yolu bulmasıdır.",
+        "Captain America: En belirgin özelliği asla pes etmeyen iradesi, sadakati ve adalet duygusudur.",
+        "Spider-Man: En belirgin özelliği neşesi, yüksek enerjisi ve zor anlarda bile gülümsetmeyi başarmasıdır.",
+        "Thor: En belirgin özelliği güçlü duruşu, cesareti ve dostlarına olan sarsılmaz bağlılığıdır.",
+        "Black Widow: En belirgin özelliği stratejik aklı, soğukkanlılığı ve gizemli yetenekleridir."
+    ];
+    let currentNoteIdx = 0;
+
+    // Test soruları (10 Soru)
+    const questions = [
+        { text: "Kritik bir kararla karşılaştığında ilk hamlen ne olur?", options: ["A) Hemen teknolojik bir plan yapar, durumu zekamla çözerim.", "B) Sevdiklerimi korumak için ne pahasına olursa olsun öne atılırım.", "C) Neşeyle, esprilerle ve yüksek enerjiyle ortamın havasını yumuşatırım."] },
+        { text: "Boş bir vakit bulduğunda veya dinlenmek istediğinde ne yaparsın?", options: ["A) Yeni projeler tasarlar, dijital dünyayla ilgilenirim.", "B) Spor yapar, kendimi ve çevremdekileri zinde tutarım.", "C) Müzik dinler, sevdiğim yayınları takip edip keyif alırım."] },
+        { text: "Seni en iyi anlatan imza özelliğin hangisidir?", options: ["A) Yaratıcılık, vizyon ve her zorluktan çıkış yolu bulmak.", "B) Sadakat, adalet duyusu ve asla pes etmeme azmi.", "C) Pozitif enerji, samimiyet ve neşeli duruş."] },
+        { text: "Bir ekiple çalışırken genellikle üstlendiğin rol hangisidir?", options: ["A) Sistemi kuran, yön veren ve strateji belirleyen dahi beyin.", "B) Herkesi motive eden, öncülük eden güvenilir lider.", "C) Moral depolayan, herkesin neşe kaynağı olan kişi."] },
+        { text: "Zorlu bir engelle veya problemle burun buruna geldiğinde tepkin ne olur?", options: ["A) Üzerine gidip onu alt edecek yeni bir fikir geliştiririm.", "B) 'Bütün gün buna katlanabilirim' diyerek direnirim.", "C) Küçük esprilerle durumu hafifletip hemen çözüm ararım."] },
+        { text: "Gelecekle ilgili hayaller kurarken en çok neye odaklanırsın?", options: ["A) Dünyayı değiştirecek yepyeni projelere imza atmaya.", "B) Sevdiklerimin huzur içinde, güvenle yaşayacağı bir düzen kurmaya.", "C) Yeni maceralar yaşamaya, güzel anılar biriktirip eğlenmeye."] },
+        { text: "Çevrendeki insanların sana en çok hangi konuda danışmasını istersin?", options: ["A) Fikir, mantıklı analiz ve yaratıcı proje tavsiyesi almak için.", "B) Destek, güç ve doğru yolu bulmak için.", "C) Moral, motivasyon ve gülümsemek için."] },
+        { text: "En sevdiğin çalışma veya üretim ortamı nasıldır?", options: ["A) Ekranların, teknolojinin ve tasarımların olduğu atölye ortamı.", "B) Düzenli, disiplinli ve hedefe odaklanmış sakin bir alan.", "C) Rengarenk, hareketli ve keyifli bir oda."] },
+        { text: "Bir başarı elde ettiğinde ilk kutlama biçimin hangisi olur?", options: ["A) Yeni bir hedef belirleyip hemen bir sonraki projeye geçmek.", "B) Bu başarıyı benimle birlikte yürüyen dostlarımla paylaşmak.", "C) Coşkuyla kutlayıp bu anın tadını doyasıya çıkararak gülmek."] },
+        { text: "Evrenin en güçlü gücü sence nedir?", options: ["A) Sınırsız zeka, teknoloji ve yaratıcılık gücü.", "B) Asla kırılmayan irade ve sarsılmaz dostluk bağı.", "C) İçten gelen saf neşe ve pozitif enerji dalgası."] }
+    ];
+
+    let currentQuizIdx = 0;
+    let scores = { stark: 0, cap: 0, spidey: 0 };
+
+    function nextStep(step) {
+        const box = document.getElementById("content-box");
+
+        if (step === 1) {
+            // Çoklu Evren Notu
+            box.innerHTML = `
+                <div style="background:#1f2833; padding:15px; border-radius:6px; margin-bottom:15px; border-left:4px solid #66fcf1;">
+                    <h3 style="margin:0 0 10px 0; color:#66fcf1; font-size:1rem;">🌌 Çoklu Evren Notu</h3>
+                    <p style="margin:0 0 20px 0; font-size:0.9rem; line-height:1.6;">Merhabakrı ben Marvel seviyorsun diye sana özel bu küçük şeyi hazırladım iyi oyunlar seni seviyorum ✨</p>
+                    <button onclick="nextStep(2)" style="background:#66fcf1; color:#0b0c10; border:none; padding:10px 20px; font-weight:bold; cursor:pointer; border-radius:4px; font-family:inherit;">Atla</button>
+                </div>
+            `;
+        } else if (step === 2) {
+            // Karakter Notları Başlangıcı
+            renderCharacterNote();
+        } else if (step === 3) {
+            // Test Başlangıcı
+            renderQuizQuestion();
+        }
+    }
+
+    function renderCharacterNote() {
+        const box = document.getElementById("content-box");
+        if (currentNoteIdx < characterNotes.length) {
+            box.innerHTML = `
+                <div style="background:#1f2833; padding:15px; border-radius:6px; margin-bottom:15px; border-left:4px solid #66fcf1;">
+                    <h3 style="margin:0 0 10px 0; color:#66fcf1; font-size:1rem;">🛡️ Marvel Evreni Notları (${currentNoteIdx + 1}/${characterNotes.length})</h3>
+                    <p style="margin:0 0 20px 0; font-size:0.9rem; line-height:1.6;">${characterNotes[currentNoteIdx]}</p>
+                    <button onclick="nextCharacterNote()" style="background:#66fcf1; color:#0b0c10; border:none; padding:10px 20px; font-weight:bold; cursor:pointer; border-radius:4px; font-family:inherit;">Atla</button>
+                </div>
+            `;
         } else {
-            quizBox.innerHTML = "<h3 style='color:#66fcf1; margin:0 0 5px 0;'>Sonuç: Spider-Man (Peter Parker) 🕷️</h3><p style='margin:0; font-size:0.9rem;'>Yaydığın pozitif enerji, neşen ve ne olursa olsun kaybetmediğin o tatlı heyecan çevrendekilerin neşe kaynağı.</p>";
+            // Notlar bitti, teste geçiş ekranı
+            box.innerHTML = `
+                <div style="background:#1f2833; padding:15px; border-radius:6px; margin-bottom:15px; border-left:4px solid #66fcf1;">
+                    <h3 style="margin:0 0 10px 0; color:#66fcf1; font-size:1rem;">⚡ Sırada Test Var!</h3>
+                    <p style="margin:0 0 20px 0; font-size:0.9rem; line-height:1.6;">Karakter notları tamamlandı. Şimdi senin hangi Marvel karakteri olduğun testi başlıyor.</p>
+                    <button onclick="nextStep(3)" style="background:#66fcf1; color:#0b0c10; border:none; padding:10px 20px; font-weight:bold; cursor:pointer; border-radius:4px; font-family:inherit;">Testi Başlat</button>
+                </div>
+            `;
+        }
+    }
+
+    function nextCharacterNote() {
+        currentNoteIdx++;
+        renderCharacterNote();
+    }
+
+    function renderQuizQuestion() {
+        const box = document.getElementById("content-box");
+        const q = questions[currentQuizIdx];
+
+        box.innerHTML = `
+            <div style="background:#1f2833; padding:15px; border-radius:6px;">
+                <h3 style="margin:0 0 10px 0; color:#66fcf1; font-size:1rem;">⚡ Sen Hangi Marvel Karakterisin? (${currentQuizIdx + 1}/10)</h3>
+                <p style="font-size:0.9rem; margin-bottom:15px; line-height:1.5;">${q.text}</p>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                    <button onclick="answerQuiz(0)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:10px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit; font-size:0.85rem;">${q.options[0]}</button>
+                    <button onclick="answerQuiz(1)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:10px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit; font-size:0.85rem;">${q.options[1]}</button>
+                    <button onclick="answerQuiz(2)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:10px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit; font-size:0.85rem;">${q.options[2]}</button>
+                </div>
+            </div>
+        `;
+    }
+
+    function answerQuiz(choiceIdx) {
+        if (choiceIdx === 0) scores.stark++;
+        else if (choiceIdx === 1) scores.cap++;
+        else scores.spidey++;
+
+        currentQuizIdx++;
+        if (currentQuizIdx < questions.length) {
+            renderQuizQuestion();
+        } else {
+            showQuizResult();
+        }
+    }
+
+    function showQuizResult() {
+        let winner = 'stark';
+        let maxScore = scores.stark;
+        if (scores.cap > maxScore) { maxScore = scores.cap; winner = 'cap'; }
+        if (scores.spidey > maxScore) { maxScore = scores.spidey; winner = 'spidey'; }
+
+        const box = document.getElementById("content-box");
+        if (winner === 'stark') {
+            box.innerHTML = "<h3 style='color:#66fcf1; margin:0 0 5px 0;'>Sonuç: Iron Man (Tony Stark) 🦾</h3><p style='margin:0; font-size:0.9rem; line-height:1.5;'>Test tamamlandı! Keskin zekan, yaratıcılığın ve dâhice duruşunla sen kesinlikle Iron Man'sin!</p>";
+        } else if (winner === 'cap') {
+            box.innerHTML = "<h3 style='color:#66fcf1; margin:0 0 5px 0;'>Sonuç: Captain America (Steve Rogers) 🛡️</h3><p style='margin:0; font-size:0.9rem; line-height:1.5;'>Test tamamlandı! Lider ruhun, sadakatin ve asla pes etmeyen iradenle sen Captain America'sın!</p>";
+        } else {
+            box.innerHTML = "<h3 style='color:#66fcf1; margin:0 0 5px 0;'>Sonuç: Spider-Man (Peter Parker) 🕷️</h3><p style='margin:0; font-size:0.9rem; line-height:1.5;'>Test tamamlandı! Yaydığın pozitif enerji ve neşeli duruşunla sen Spider-Man'sin!</p>";
         }
     }
 </script>
-  
