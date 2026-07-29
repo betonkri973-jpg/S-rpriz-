@@ -1,7 +1,11 @@
-<div id="marvel-overlay" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:#0b0c10; color:#c5c6c7; font-family:'Courier New', Courier, monospace; z-index:999999; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; box-sizing:border-box; overflow-y:auto;">
+```html
+<div id="marvel-overlay" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:#0b0c10; color:#c5c6c7; font-family:'Courier New', Courier, monospace; z-index:999999; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; box-sizing:border-box; overflow:hidden;">
     
+    <!-- EKRANI KAPLAYAN ANİMASYON / GÖRSEL ARKA PLAN KATMANI -->
+    <div id="full-screen-bg" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; display:flex; justify-content:center; align-items:center; opacity:0.15; font-size:15rem;"></div>
+
     <!-- İÇERİK KUTUSU -->
-    <div id="content-box" style="background:#1f2833; padding:30px; border-radius:8px; border:2px solid #66fcf1; max-width:800px; width:100%; box-shadow:0 0 30px rgba(102,252,241,0.3); text-align:center; position:relative;">
+    <div id="content-box" style="background:#1f2833; padding:30px; border-radius:8px; border:2px solid #66fcf1; max-width:800px; width:100%; box-shadow:0 0 30px rgba(102,252,241,0.3); text-align:center; position:relative; z-index:2;">
         
         <!-- SİMGELER / GÖRSEL ALAN -->
         <div id="icon-container" style="font-size:3rem; margin-bottom:15px; min-height:60px;">🛡️</div>
@@ -17,6 +21,26 @@
     </div>
 
 </div>
+
+<!-- CSS EFEKTLERİ (Örümcek ve Ağ Hareketleri İçin) -->
+<style>
+    @keyframes crawl {
+        0% { transform: translate(-50px, -50px) rotate(0deg); }
+        50% { transform: translate(50px, 50px) rotate(45deg); }
+        100% { transform: translate(-50px, -50px) rotate(0deg); }
+    }
+    @keyframes pulse-glow {
+        0% { transform: scale(1); opacity: 0.15; }
+        50% { transform: scale(1.05); opacity: 0.25; }
+        100% { transform: scale(1); opacity: 0.15; }
+    }
+    .spider-anim {
+        animation: crawl 4s infinite ease-in-out;
+    }
+    .bg-effect {
+        animation: pulse-glow 3s infinite ease-in-out;
+    }
+</style>
 
 <script>
     // Karakterler ve özel mesajları + simgeleri
@@ -61,7 +85,6 @@
                 showNextMessage();
             };
         } else {
-            // Mesajlar bitti, geçiş yazısı
             document.getElementById("icon-container").innerText = "✨";
             document.getElementById("main-text").innerText = "Hadi mesajlar bitti şimdi test sırası tıkla ve teste geçelim.";
             document.getElementById("action-btn").innerText = "Testi Başlat";
@@ -85,7 +108,6 @@
 
             document.getElementById("icon-container").innerText = "⚡";
             document.getElementById("main-text").innerHTML = html;
-            // Test ekranında alttaki ana butonu gizliyoruz çünkü soruların kendi butonları var
             document.getElementById("action-btn").style.display = "none";
         } else {
             showResult();
@@ -111,28 +133,43 @@
 
         let resultHTML = "";
         let iconHTML = "";
+        let bgContent = "";
 
         if (winner === 'spidey') {
             iconHTML = "🕷️🕸️";
-            resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Spider-Man (Peter Parker)</h2><p>Ekranda ağlar ve örümcekler uçuşuyor! Yaydığın pozitif enerji ve neşeyle sen tam bir Spider-Man'sin!</p>";
+            bgContent = "🕸️🕷️🕸️";
+            document.getElementById("full-screen-bg").className = "bg-effect spider-anim";
+            resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Spider-Man (Peter Parker)</h2><p>Ekranda dev bir ağ görüntüsü ve üzerinde gezinen örümcekler var! Yaydığın pozitif enerji ve neşeyle sen tam bir Spider-Man'sin!</p>";
         } else if (winner === 'cap') {
             iconHTML = "🛡️✨";
+            bgContent = "🛡️⭐🛡️";
+            document.getElementById("full-screen-bg").className = "bg-effect";
             resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Captain America</h2><p>Ekranda devasa bir kalkan parlıyor! Lider ruhun ve asla pes etmeyen iradenle sen Captain America'sın!</p>";
         } else if (winner === 'thor') {
             iconHTML = "⚡🔨";
+            bgContent = "⚡🔨⚡";
+            document.getElementById("full-screen-bg").className = "bg-effect";
             resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Thor</h2><p>Ekranda yıldırımlar çakıyor ve Mjölnir yükseliyor! Güçlü duruşun ve sarsılmaz bağlarınla sen Thor'sun!</p>";
         } else if (winner === 'widow') {
             iconHTML = "🕷️❄️";
+            bgContent = "❄️🕷️❄️";
+            document.getElementById("full-screen-bg").className = "bg-effect";
             resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Black Widow</h2><p>Ekranda keskin nişan simgeleri ve gizli ajan sembolleri beliriyor! Soğukkanlılığın ve cesaretinle sen Black Widow'sun!</p>";
         } else {
-            iconHTML = "🦾⚡";
-            resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Iron Man (Tony Stark)</h2><p>Ekranda ark reaktörü ışıldıyor ve teknolojik simgeler dönüyor! Keskin zekan ve yaratıcılığınla sen Iron Man'sin!</p>";
+            iconHTML = "⚛️🤖";
+            bgContent = "⚛️🤖⚛️";
+            document.getElementById("full-screen-bg").className = "bg-effect";
+            resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Iron Man (Tony Stark)</h2><p>Ark reaktörü ışıldıyor ve teknolojik simgeler dönüyor! Keskin zekan ve yaratıcılığınla sen Iron Man'sin!</p>";
         }
+
+        // Arka planı tamamen kaplayan dev simgeler/ağlar
+        document.getElementById("full-screen-bg").innerText = bgContent;
 
         document.getElementById("icon-container").innerText = "";
         document.getElementById("icon-container").innerHTML = `<div style="font-size:4rem; margin-bottom:15px;">${iconHTML}</div>`;
         document.getElementById("main-text").innerHTML = resultHTML;
         document.getElementById("action-btn").style.display = "none";
     }
-        </script>
-        
+</script>
+
+```
