@@ -1,28 +1,27 @@
-```html
-<div id="marvel-overlay" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:#0b0c10; color:#c5c6c7; font-family:'Courier New', Courier, monospace; z-index:999999; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; box-sizing:border-box; overflow:hidden;">
+<div id="marvel-overlay" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:radial-gradient(circle at center, #1a1a2e 0%, #0f0c1b 100%); color:#ffffff; font-family:'Courier New', Courier, monospace; z-index:999999; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px; box-sizing:border-box; overflow:hidden;">
     
     <!-- EKRANI KAPLAYAN ANİMASYON / GÖRSEL ARKA PLAN KATMANI -->
-    <div id="full-screen-bg" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; display:flex; justify-content:center; align-items:center; opacity:0.15; font-size:15rem;"></div>
+    <div id="full-screen-bg" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; display:flex; justify-content:center; align-items:center; opacity:0.3; font-size:15rem;"></div>
 
     <!-- İÇERİK KUTUSU -->
-    <div id="content-box" style="background:#1f2833; padding:30px; border-radius:8px; border:2px solid #66fcf1; max-width:800px; width:100%; box-shadow:0 0 30px rgba(102,252,241,0.3); text-align:center; position:relative; z-index:2;">
+    <div id="content-box" style="background:linear-gradient(135deg, #1f4068 0%, #162447 100%); padding:30px; border-radius:12px; border:2px solid #ff4757; max-width:800px; width:100%; box-shadow:0 0 35px rgba(255,71,87,0.4); text-align:center; position:relative; z-index:2;">
         
         <!-- SİMGELER / GÖRSEL ALAN -->
-        <div id="icon-container" style="font-size:3rem; margin-bottom:15px; min-height:60px;">🛡️</div>
+        <div id="icon-container" style="font-size:3.5rem; margin-bottom:15px; min-height:60px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.6));">🛡️</div>
 
         <!-- ANA METİN ALANI -->
-        <div id="main-text" style="font-size:1.1rem; line-height:1.6; margin-bottom:25px;">
+        <div id="main-text" style="font-size:1.15rem; line-height:1.6; margin-bottom:25px; color:#f1f2f6; text-shadow:0 2px 4px rgba(0,0,0,0.5);">
             Sana Marvel evreninden mesajlar var, bakman gerekiyor.
         </div>
 
         <!-- AKSİYON BUTONU -->
-        <button id="action-btn" onclick="startFlow()" style="background:#66fcf1; color:#0b0c10; border:none; padding:12px 25px; font-weight:bold; cursor:pointer; border-radius:4px; font-family:inherit; font-size:1rem;">Mesajlara Bak</button>
+        <button id="action-btn" onclick="startFlow()" style="background:linear-gradient(135deg, #ff4757 0%, #ff6b81 100%); color:#ffffff; border:none; padding:12px 30px; font-weight:bold; cursor:pointer; border-radius:6px; font-family:inherit; font-size:1.05rem; box-shadow:0 4px 15px rgba(255,71,87,0.4); transition:0.2s;">Mesajlara Bak</button>
 
     </div>
 
 </div>
 
-<!-- CSS EFEKTLERİ (Örümcek ve Ağ Hareketleri İçin) -->
+<!-- CSS EFEKTLERİ -->
 <style>
     @keyframes crawl {
         0% { transform: translate(-50px, -50px) rotate(0deg); }
@@ -30,9 +29,9 @@
         100% { transform: translate(-50px, -50px) rotate(0deg); }
     }
     @keyframes pulse-glow {
-        0% { transform: scale(1); opacity: 0.15; }
-        50% { transform: scale(1.05); opacity: 0.25; }
-        100% { transform: scale(1); opacity: 0.15; }
+        0% { transform: scale(1); opacity: 0.25; }
+        50% { transform: scale(1.08); opacity: 0.4; }
+        100% { transform: scale(1); opacity: 0.25; }
     }
     .spider-anim {
         animation: crawl 4s infinite ease-in-out;
@@ -40,10 +39,48 @@
     .bg-effect {
         animation: pulse-glow 3s infinite ease-in-out;
     }
+    button:hover {
+        transform: scale(1.05);
+    }
 </style>
 
 <script>
-    // Karakterler ve özel mesajları + simgeleri
+    // Web Audio API kullanarak harici ses dosyasına gerek kalmadan tamamen kod içinden efekt üretici
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        let now = audioCtx.currentTime;
+
+        if (type === 'click') {
+            // Butona tıklama sesi (Kısa Bip)
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(600, now);
+            osc.frequency.exponentialRampToValueAtTime(800, now + 0.08);
+            gainNode.gain.setValueAtTime(0.15, now);
+            gainNode.gain.linearRampToValueAtTime(0.01, now + 0.08);
+            osc.start(now);
+            osc.stop(now + 0.08);
+        } else if (type === 'success') {
+            // Sonuç ekranı açılış fanfarı / gizemli ton
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(300, now);
+            osc.frequency.setValueAtTime(450, now + 0.1);
+            osc.frequency.setValueAtTime(600, now + 0.2);
+            gainNode.gain.setValueAtTime(0.2, now);
+            gainNode.gain.linearRampToValueAtTime(0.01, now + 0.5);
+            osc.start(now);
+            osc.stop(now + 0.5);
+        }
+    }
+
     const characterMessages = [
         { name: "Iron Man", icon: "🦾", text: "Iron Man: Her zorlukta bir yolunu bulup çıkıyorum tıpkı senin gibi" },
         { name: "Captain America", icon: "🛡️", text: "Captain America: Onca zorluğa rağmen pes etmedin, tıpkı benim hiç pes etmeyip savaştığım gibi" },
@@ -56,7 +93,6 @@
     let currentQuizIdx = 0;
     let scores = { stark: 0, cap: 0, spidey: 0, thor: 0, widow: 0 };
 
-    // 10 Soru
     const questions = [
         { text: "Kritik bir kararla karşılaştığında ilk hamlen ne olur?", options: ["A) Hemen teknolojik bir plan yapar, durumu zekamla çözerim.", "B) Sevdiklerimi korumak için ne pahasına olursa olsun öne atılırım.", "C) Neşeyle, esprilerle ve yüksek enerjiyle ortamın havasını yumuşatırım."] },
         { text: "Boş bir vakit bulduğunda veya dinlenmek istediğinde ne yaparsın?", options: ["A) Yeni projeler tasarlar, dijital dünyayla ilgilenirim.", "B) Spor yapar, kendimi ve çevremdekileri zinde tutarım.", "C) Müzik dinler, sevdiğim yayınları takip edip keyif alırım."] },
@@ -71,6 +107,7 @@
     ];
 
     function startFlow() {
+        playSound('click');
         showNextMessage();
     }
 
@@ -81,6 +118,7 @@
             document.getElementById("main-text").innerText = msg.text;
             document.getElementById("action-btn").innerText = "Sonraki Mesaj";
             document.getElementById("action-btn").onclick = function() {
+                playSound('click');
                 currentMsgIdx++;
                 showNextMessage();
             };
@@ -89,6 +127,7 @@
             document.getElementById("main-text").innerText = "Hadi mesajlar bitti şimdi test sırası tıkla ve teste geçelim.";
             document.getElementById("action-btn").innerText = "Testi Başlat";
             document.getElementById("action-btn").onclick = function() {
+                playSound('click');
                 loadQuizQuestion();
             };
         }
@@ -98,12 +137,12 @@
         if (currentQuizIdx < questions.length) {
             let q = questions[currentQuizIdx];
             
-            let html = `<p style="margin-bottom:15px; font-weight:bold;">Soru ${currentQuizIdx + 1}/10</p>`;
-            html += `<p style="margin-bottom:20px; font-size:1rem;">${q.text}</p>`;
+            let html = `<p style="margin-bottom:15px; font-weight:bold; color:#ffa502;">Soru ${currentQuizIdx + 1}/10</p>`;
+            html += `<p style="margin-bottom:20px; font-size:1.05rem;">${q.text}</p>`;
             html += `<div style="display:flex; flex-direction:column; gap:10px;">`;
-            html += `<button onclick="answerQuiz(0)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:10px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit;">${q.options[0]}</button>`;
-            html += `<button onclick="answerQuiz(1)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:10px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit;">${q.options[1]}</button>`;
-            html += `<button onclick="answerQuiz(2)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:10px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit;">${q.options[2]}</button>`;
+            html += `<button onclick="answerQuiz(0)" style="background:linear-gradient(135deg, #2f3542 0%, #1e272c 100%); color:#ff4757; border:2px solid #ff4757; padding:12px; text-align:left; cursor:pointer; border-radius:6px; font-family:inherit; font-weight:bold;">${q.options[0]}</button>`;
+            html += `<button onclick="answerQuiz(1)" style="background:linear-gradient(135deg, #2f3542 0%, #1e272c 100%); color:#2ed573; border:2px solid #2ed573; padding:12px; text-align:left; cursor:pointer; border-radius:6px; font-family:inherit; font-weight:bold;">${q.options[1]}</button>`;
+            html += `<button onclick="answerQuiz(2)" style="background:linear-gradient(135deg, #2f3542 0%, #1e272c 100%); color:#1e90ff; border:2px solid #1e90ff; padding:12px; text-align:left; cursor:pointer; border-radius:6px; font-family:inherit; font-weight:bold;">${q.options[2]}</button>`;
             html += `</div>`;
 
             document.getElementById("icon-container").innerText = "⚡";
@@ -115,6 +154,7 @@
     }
 
     function answerQuiz(choiceIdx) {
+        playSound('click');
         if (choiceIdx === 0) { scores.stark++; scores.thor++; }
         else if (choiceIdx === 1) { scores.cap++; scores.widow++; }
         else { scores.spidey++; }
@@ -124,6 +164,7 @@
     }
 
     function showResult() {
+        playSound('success');
         let winner = 'stark';
         let maxScore = scores.stark;
         if (scores.cap > maxScore) { maxScore = scores.cap; winner = 'cap'; }
@@ -139,37 +180,33 @@
             iconHTML = "🕷️🕸️";
             bgContent = "🕸️🕷️🕸️";
             document.getElementById("full-screen-bg").className = "bg-effect spider-anim";
-            resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Spider-Man (Peter Parker)</h2><p>Ekranda dev bir ağ görüntüsü ve üzerinde gezinen örümcekler var! Yaydığın pozitif enerji ve neşeyle sen tam bir Spider-Man'sin!</p>";
+            resultHTML = "<h2 style='color:#ff4757; margin-bottom:0; font-size:1.6rem;'>Sonuç: Spider-Man (Peter Parker)</h2>";
         } else if (winner === 'cap') {
             iconHTML = "🛡️✨";
             bgContent = "🛡️⭐🛡️";
             document.getElementById("full-screen-bg").className = "bg-effect";
-            resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Captain America</h2><p>Ekranda devasa bir kalkan parlıyor! Lider ruhun ve asla pes etmeyen iradenle sen Captain America'sın!</p>";
+            resultHTML = "<h2 style='color:#1e90ff; margin-bottom:0; font-size:1.6rem;'>Sonuç: Captain America</h2>";
         } else if (winner === 'thor') {
             iconHTML = "⚡🔨";
             bgContent = "⚡🔨⚡";
             document.getElementById("full-screen-bg").className = "bg-effect";
-            resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Thor</h2><p>Ekranda yıldırımlar çakıyor ve Mjölnir yükseliyor! Güçlü duruşun ve sarsılmaz bağlarınla sen Thor'sun!</p>";
+            resultHTML = "<h2 style='color:#ffa502; margin-bottom:0; font-size:1.6rem;'>Sonuç: Thor</h2>";
         } else if (winner === 'widow') {
             iconHTML = "🕷️❄️";
             bgContent = "❄️🕷️❄️";
             document.getElementById("full-screen-bg").className = "bg-effect";
-            resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Black Widow</h2><p>Ekranda keskin nişan simgeleri ve gizli ajan sembolleri beliriyor! Soğukkanlılığın ve cesaretinle sen Black Widow'sun!</p>";
+            resultHTML = "<h2 style='color:#a4b0be; margin-bottom:0; font-size:1.6rem;'>Sonuç: Black Widow</h2>";
         } else {
             iconHTML = "⚛️🤖";
             bgContent = "⚛️🤖⚛️";
             document.getElementById("full-screen-bg").className = "bg-effect";
-            resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Iron Man (Tony Stark)</h2><p>Ark reaktörü ışıldıyor ve teknolojik simgeler dönüyor! Keskin zekan ve yaratıcılığınla sen Iron Man'sin!</p>";
+            resultHTML = "<h2 style='color:#ff6b81; margin-bottom:0; font-size:1.6rem;'>Sonuç: Iron Man (Tony Stark)</h2>";
         }
 
-        // Arka planı tamamen kaplayan dev simgeler/ağlar
         document.getElementById("full-screen-bg").innerText = bgContent;
-
         document.getElementById("icon-container").innerText = "";
-        document.getElementById("icon-container").innerHTML = `<div style="font-size:4rem; margin-bottom:15px;">${iconHTML}</div>`;
+        document.getElementById("icon-container").innerHTML = `<div style="font-size:4.5rem; margin-bottom:15px; filter: drop-shadow(0 0 15px rgba(255,255,255,0.8);">${iconHTML}</div>`;
         document.getElementById("main-text").innerHTML = resultHTML;
         document.getElementById("action-btn").style.display = "none";
     }
 </script>
-
-```
