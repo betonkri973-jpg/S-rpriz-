@@ -45,7 +45,6 @@
 </style>
 
 <script>
-    // Web Audio API kullanarak harici ses dosyasına gerek kalmadan tamamen kod içinden efekt üretici
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
     function playSound(type) {
@@ -60,7 +59,6 @@
         let now = audioCtx.currentTime;
 
         if (type === 'click') {
-            // Butona tıklama sesi (Kısa Bip)
             osc.type = 'sine';
             osc.frequency.setValueAtTime(600, now);
             osc.frequency.exponentialRampToValueAtTime(800, now + 0.08);
@@ -69,7 +67,6 @@
             osc.start(now);
             osc.stop(now + 0.08);
         } else if (type === 'success') {
-            // Sonuç ekranı açılış fanfarı / gizemli ton
             osc.type = 'triangle';
             osc.frequency.setValueAtTime(300, now);
             osc.frequency.setValueAtTime(450, now + 0.1);
@@ -180,32 +177,37 @@
             iconHTML = "🕷️🕸️";
             bgContent = "🕸️🕷️🕸️";
             document.getElementById("full-screen-bg").className = "bg-effect spider-anim";
-            resultHTML = "<h2 style='color:#ff4757; margin-bottom:0; font-size:1.6rem;'>Sonuç: Spider-Man (Peter Parker)</h2>";
+            resultHTML = `<h2 style='color:#ff4757; margin-bottom:10px; font-size:1.5rem;'>Sonuç: Spider-Man (Peter Parker)</h2>
+                          <p style='font-size:1.05rem; line-height:1.5; color:#f1f2f6;'>İşte bu dostum, bensin! Daha doğrusu ben senim! Şimdi evren kurtarılmayı bekliyor, ben kaçıyorum!<br><br><span style='color:#ffa502; font-weight:bold;'>Sen Spider-Man'sin; neşeli, güler yüzlü, her zorluğa karşı yine de gülmeyi başarabilen harika birisin, böyle devam et!</span></p>`;
         } else if (winner === 'cap') {
             iconHTML = "🛡️✨";
             bgContent = "🛡️⭐🛡️";
             document.getElementById("full-screen-bg").className = "bg-effect";
-            resultHTML = "<h2 style='color:#1e90ff; margin-bottom:0; font-size:1.6rem;'>Sonuç: Captain America</h2>";
+            resultHTML = `<h2 style='color:#1e90ff; margin-bottom:10px; font-size:1.5rem;'>Sonuç: Captain America</h2>
+                          <p style='font-size:1.05rem; line-height:1.5; color:#f1f2f6;'>İşte bu dostum, bensin! Daha doğrusu ben senim! Şimdi evren kurtarılmayı bekliyor, ben kaçıyorum!<br><br><span style='color:#ffa502; font-weight:bold;'>Sen Captain America'sın; adaletli, lider ruhlu, asla pes etmeyen ve çevresine güven veren güçlü birisin, böyle devam et!</span></p>`;
         } else if (winner === 'thor') {
             iconHTML = "⚡🔨";
             bgContent = "⚡🔨⚡";
             document.getElementById("full-screen-bg").className = "bg-effect";
-            resultHTML = "<h2 style='color:#ffa502; margin-bottom:0; font-size:1.6rem;'>Sonuç: Thor</h2>";
+            resultHTML = `<h2 style='color:#ffa502; margin-bottom:10px; font-size:1.5rem;'>Sonuç: Thor</h2>
+                          <p style='font-size:1.05rem; line-height:1.5; color:#f1f2f6;'>İşte bu dostum, bensin! Daha doğrusu ben senim! Şimdi evren kurtarılmayı bekliyor, ben kaçıyorum!<br><br><span style='color:#ffa502; font-weight:bold;'>Sen Thor'sun; güçlü duruşlu, dostlarına ve sevdiklerine sarsılmaz bağlarla bağlı, cesur birisin, böyle devam et!</span></p>`;
         } else if (winner === 'widow') {
             iconHTML = "🕷️❄️";
             bgContent = "❄️🕷️❄️";
             document.getElementById("full-screen-bg").className = "bg-effect";
-            resultHTML = "<h2 style='color:#a4b0be; margin-bottom:0; font-size:1.6rem;'>Sonuç: Black Widow</h2>";
+            resultHTML = `<h2 style='color:#a4b0be; margin-bottom:10px; font-size:1.5rem;'>Sonuç: Black Widow</h2>
+                          <p style='font-size:1.05rem; line-height:1.5; color:#f1f2f6;'>İşte bu dostum, bensin! Daha doğrusu ben senim! Şimdi evren kurtarılmayı bekliyor, ben kaçıyorum!<br><br><span style='color:#ffa502; font-weight:bold;'>Sen Black Widow'sun; soğukkanlı, cesur, zeki ve örnek alınacak birisin, böyle devam et!</span></p>`;
         } else {
             iconHTML = "⚛️🤖";
             bgContent = "⚛️🤖⚛️";
             document.getElementById("full-screen-bg").className = "bg-effect";
-            resultHTML = "<h2 style='color:#ff6b81; margin-bottom:0; font-size:1.6rem;'>Sonuç: Iron Man (Tony Stark)</h2>";
+            resultHTML = `<h2 style='color:#ff6b81; margin-bottom:10px; font-size:1.5rem;'>Sonuç: Iron Man (Tony Stark)</h2>
+                          <p style='font-size:1.05rem; line-height:1.5; color:#f1f2f6;'>İşte bu dostum, bensin! Daha doğrusu ben senim! Şimdi evren kurtarılmayı bekliyor, ben kaçıyorum!<br><br><span style='color:#ffa502; font-weight:bold;'>Sen Iron Man'sin; keskin zekalı, yaratıcı, her soruna teknolojik bir çözüm bulan dahi birisin, böyle devam et!</span></p>`;
         }
 
         document.getElementById("full-screen-bg").innerText = bgContent;
         document.getElementById("icon-container").innerText = "";
-        document.getElementById("icon-container").innerHTML = `<div style="font-size:4.5rem; margin-bottom:15px; filter: drop-shadow(0 0 15px rgba(255,255,255,0.8);">${iconHTML}</div>`;
+        document.getElementById("icon-container").innerHTML = `<div style="font-size:4.5rem; margin-bottom:15px; filter: drop-shadow(0 0 15px rgba(255,255,255,0.8));">${iconHTML}</div>`;
         document.getElementById("main-text").innerHTML = resultHTML;
         document.getElementById("action-btn").style.display = "none";
     }
