@@ -54,7 +54,7 @@
         if (currentMsgIdx < characterMessages.length) {
             let msg = characterMessages[currentMsgIdx];
             document.getElementById("icon-container").innerText = msg.icon;
-            document.getElementById("main-textinnerHTML" || "main-text").innerText = msg.text;
+            document.getElementById("main-text").innerText = msg.text;
             document.getElementById("action-btn").innerText = "Sonraki Mesaj";
             document.getElementById("action-btn").onclick = function() {
                 currentMsgIdx++;
@@ -74,7 +74,6 @@
     function loadQuizQuestion() {
         if (currentQuizIdx < questions.length) {
             let q = questions[currentQuizIdx];
-            document.getElementById("icon-container").innerText = "⚡";
             
             let html = `<p style="margin-bottom:15px; font-weight:bold;">Soru ${currentQuizIdx + 1}/10</p>`;
             html += `<p style="margin-bottom:20px; font-size:1rem;">${q.text}</p>`;
@@ -84,10 +83,10 @@
             html += `<button onclick="answerQuiz(2)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:10px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit;">${q.options[2]}</button>`;
             html += `</div>`;
 
-            document.getElementById("content-box").innerHTML = `
-                <div id="icon-container" style="font-size:3rem; margin-bottom:15px; min-height:60px;">⚡</div>
-                <div id="main-text">${html}</div>
-            `;
+            document.getElementById("icon-container").innerText = "⚡";
+            document.getElementById("main-text").innerHTML = html;
+            // Test ekranında alttaki ana butonu gizliyoruz çünkü soruların kendi butonları var
+            document.getElementById("action-btn").style.display = "none";
         } else {
             showResult();
         }
@@ -103,7 +102,6 @@
     }
 
     function showResult() {
-        // En yüksek puanı alan karakteri bul
         let winner = 'stark';
         let maxScore = scores.stark;
         if (scores.cap > maxScore) { maxScore = scores.cap; winner = 'cap'; }
@@ -131,9 +129,10 @@
             resultHTML = "<h2 style='color:#66fcf1; margin-bottom:10px;'>Sonuç: Iron Man (Tony Stark)</h2><p>Ekranda ark reaktörü ışıldıyor ve teknolojik simgeler dönüyor! Keskin zekan ve yaratıcılığınla sen Iron Man'sin!</p>";
         }
 
-        document.getElementById("content-box").innerHTML = `
-            <div style="font-size:4rem; margin-bottom:15px;">${iconHTML}</div>
-            <div style="font-size:1.1rem; line-height:1.6;">${resultHTML}</div>
-        `;
+        document.getElementById("icon-container").innerText = "";
+        document.getElementById("icon-container").innerHTML = `<div style="font-size:4rem; margin-bottom:15px;">${iconHTML}</div>`;
+        document.getElementById("main-text").innerHTML = resultHTML;
+        document.getElementById("action-btn").style.display = "none";
     }
-</script>
+        </script>
+        
