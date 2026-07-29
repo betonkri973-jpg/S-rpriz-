@@ -1,0 +1,45 @@
+<div style="background:#0b0c10; color:#c5c6c7; font-family:'Courier New', Courier, monospace; padding:25px; border-radius:8px; border:2px solid #66fcf1; max-width:700px; margin:20px auto; box-shadow:0 0 20px rgba(102,252,241,0.2);">
+    
+    <!-- BAŞLIK VE J.A.R.V.I.S -->
+    <div style="border-bottom:1px solid #66fcf1; padding-bottom:10px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="color:#66fcf1; font-weight:bold;">🟢 J.A.R.V.I.S. Özel Sürpriz Protokolü</span>
+        <span style="font-size:0.8rem;">Sadece Sana Özel</span>
+    </div>
+
+    <!-- HİKAYE / KARŞILAMA -->
+    <div style="line-height:1.6; margin-bottom:20px;">
+        <p><strong>Hoş geldin!</strong> Sitenin arkasındaki o muazzam emeğin, duruşun ve yaydığın pozitif enerji bu evrenin en güçlü enerjisi olarak kaydedildi. Bu sayfa tamamen senin için hazırlandı.</p>
+    </div>
+
+    <!-- ÇOKLU EVREN ANISI -->
+    <div style="background:#1f2833; padding:15px; border-radius:6px; margin-bottom:15px; border-left:4px solid #66fcf1;">
+        <h3 style="margin:0 0 10px 0; color:#66fcf1; font-size:1rem;">🌌 Çoklu Evren Notu</h3>
+        <p style="margin:0; font-size:0.9rem;">Takip ettiğin bu yolda gösterdiğin tutku, Marvel evrenindeki en sadık kahramanlarınkiyle eşdeğer tutuldu.</p>
+    </div>
+
+    <!-- MARVEL KARAKTER TESTİ -->
+    <div id="quiz-box" style="background:#1f2833; padding:15px; border-radius:6px;">
+        <h3 style="margin:0 0 10px 0; color:#66fcf1; font-size:1rem;">⚡ Sen Hangi Marvel Karakterisin?</h3>
+        <p id="question-text" style="font-size:0.9rem; margin-bottom:15px;">Kritik bir kararla karşılaştığında ilk hamlen ne olur?</p>
+        <div id="quiz-options" style="display:flex; flex-direction:column; gap:8px;">
+            <button onclick="answerMarvelQuiz(1)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:8px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit; font-size:0.85rem;">A) Hemen teknolojik bir plan yapar, durumu zekamla çözerim. (Tony Stark / Iron Man)</button>
+            <button onclick="answerMarvelQuiz(2)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:8px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit; font-size:0.85rem;">B) Sevdiklerimi korumak için ne pahasına olursa olsun öne atılırım. (Steve Rogers / Captain America)</button>
+            <button onclick="answerMarvelQuiz(3)" style="background:#0b0c10; color:#66fcf1; border:1px solid #66fcf1; padding:8px; text-align:left; cursor:pointer; border-radius:4px; font-family:inherit; font-size:0.85rem;">C) Neşeyle, esprilerle ve yüksek enerjiyle ortamın havasını yumuşatırım. (Spider-Man / Peter Parker)</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function answerMarvelQuiz(option) {
+        const quizBox = document.getElementById("quiz-box");
+        if(option === 1) {
+            quizBox.innerHTML = "<h3 style='color:#66fcf1; margin:0 0 5px 0;'>Sonuç: Iron Man (Tony Stark) 🦾</h3><p style='margin:0; font-size:0.9rem;'>Keskin zekan, yaratıcılığın ve projelerin arkasındaki dâhice duruşun seni doğrudan buraya bağladı!</p>";
+        } else if(option === 2) {
+            quizBox.innerHTML = "<h3 style='color:#66fcf1; margin:0 0 5px 0;'>Sonuç: Captain America (Steve Rogers) 🛡️</h3><p style='margin:0; font-size:0.9rem;'>Lider ruhun, sadakatin ve her koşulda adaleti savunma biçimin evrenin en güçlü kalbine sahip.</p>";
+        } else {
+            quizBox.innerHTML = "<h3 style='color:#66fcf1; margin:0 0 5px 0;'>Sonuç: Spider-Man (Peter Parker) 🕷️</h3><p style='margin:0; font-size:0.9rem;'>Yaydığın pozitif enerji, neşen ve ne olursa olsun kaybetmediğin o tatlı heyecan çevrendekilerin neşe kaynağı.</p>";
+        }
+    }
+</script>
+  
